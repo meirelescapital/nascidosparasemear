@@ -4,7 +4,6 @@ olho($('mostrar'),$('senha'),$('risco'));
 const vaiEntrar=()=>{$('entrar').scrollIntoView({block:'center'});$('quem').focus({preventScroll:true})};
 const destino=eu=>location.href=eu.papel==='abencoador'?'membros.html':'administracao.html';
 let dentro=null;
-document.querySelectorAll('.ver').forEach(b=>b.onclick=()=>{if(dentro)return location.href='membros.html';recado.textContent='Entre com o seu acesso para conhecer as pessoas.';vaiEntrar()});
 document.querySelector('.acesso').onclick=e=>{e.preventDefault();dentro?destino(dentro):vaiEntrar()};
 let confirmado=null;
 const mostra=id=>['entrar','pedir','nova'].forEach(f=>$(f).hidden=f!==id);
