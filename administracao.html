@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Nascidos para Semear</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,600;0,8..60,700;1,8..60,500;1,8..60,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/semear.css">
+</head>
+<body>
+<p class="previa">Prévia, com pessoas de exemplo.<a href="membros.html">Ver como abençoador</a><a href="administracao.html">Ver como administrador</a></p>
+<header class="topo">
+<a class="marca" href="administracao.html"><svg viewBox="0 0 34 34" aria-hidden="true"><g fill="#d9b25c"><path d="M16 30C16 20 10 14 1 13c1 9 6 14 14 14z"/><path d="M18 30C17 17 22 7 33 4c1 13-4 20-14 22z"/></g></svg><span class="risco"></span>Nascidos para Semear</a>
+<nav aria-label="Menu"><a class="aqui" href="#pedidos">Pessoas</a><a href="#acessos">Acessos</a><a href="membros.html">Ver o site</a><a href="index.html" data-sair>Sair</a></nav>
+</header>
+<main class="pagina">
+<div class="abre"><div><h1>Administração</h1><span class="traco"></span><p>Só você e o pastor entram aqui.</p></div><button class="botao" id="novo">Nova pessoa</button></div>
+<section class="bloco" id="pedidos"><h2>Pessoas</h2><div id="lista"></div></section>
+<section class="bloco" id="acessos"><div class="com-botao"><h2>Quem pode entrar</h2><button class="botao" id="novo-acesso">Novo acesso</button></div><div id="lista-acessos"></div></section>
+</main>
+<footer class="rodape">Nascidos para Semear</footer>
+<dialog id="d-pedido"><form id="form-pedido" autocomplete="off">
+<h2 id="pd-titulo">Nova pessoa</h2>
+<p id="erro" role="alert"></p>
+<label>Nome fictício<span class="dica">Não use o nome verdadeiro, nem aqui nem na história.</span><input name="nome" required></label>
+<label>História<textarea name="texto" rows="5" required></textarea></label>
+<label>Anexos<span class="dica">Só você e o pastor veem.</span><input type="file" name="anexos" multiple accept="application/pdf,image/jpeg,image/png,image/webp"></label>
+<label class="marcar"><input type="checkbox" required><span>A pessoa leu e autorizou mostrar aos membros a história, com nome fictício.</span></label>
+<div class="acoes"><button class="botao" id="salvar">Mostrar aos membros</button><button type="button" class="botao claro" data-fechar>Cancelar</button></div>
+</form></dialog>
+<dialog id="d-acesso"><form id="form-acesso" autocomplete="off">
+<h2>Novo acesso</h2><p>A pessoa entra com o DDD e o telefone. O e-mail serve para receber o código e criar a senha.</p>
+<label>Nome<input name="nome" required maxlength="120"></label>
+<label>DDD e telefone<input name="celular" type="tel" required></label>
+<label>E-mail<input name="email" type="email" required maxlength="254"></label>
+<label class="marcar"><input type="checkbox" name="admin"><span>Também é administrador, e vê os anexos e os contatos.</span></label>
+<div class="acoes"><button class="botao" id="criar-acesso">Criar acesso</button><button type="button" class="botao claro" data-fechar>Cancelar</button></div>
+</form></dialog>
+<dialog id="d-email"><form id="form-email" autocomplete="off">
+<h2>Trocar e-mail</h2><p id="em-nome"></p>
+<label>E-mail novo<input name="email" type="email" required maxlength="254"></label>
+<div class="acoes"><button class="botao" id="salvar-email">Salvar</button><button type="button" class="botao claro" data-fechar>Cancelar</button></div>
+</form></dialog>
+<dialog id="d-aviso"><h2 id="av-titulo"></h2><p id="av-texto"></p><button class="botao" data-fechar>Fechar</button></dialog>
+<script src="assets/js/config.js"></script>
+<script src="assets/js/supabase.js"></script>
+<script src="assets/js/api.js"></script>
+<script src="assets/js/admin.js"></script>
+</body>
+</html>

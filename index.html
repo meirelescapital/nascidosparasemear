@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Nascidos para Semear</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,600;0,8..60,700;1,8..60,500;1,8..60,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/semear.css">
+</head>
+<body>
+<header class="topo">
+<a class="marca" href="index.html"><svg viewBox="0 0 34 34" aria-hidden="true"><g fill="#d9b25c"><path d="M16 30C16 20 10 14 1 13c1 9 6 14 14 14z"/><path d="M18 30C17 17 22 7 33 4c1 13-4 20-14 22z"/></g></svg><span class="risco"></span>Nascidos para Semear</a>
+<nav aria-label="Menu"><a href="index.html" class="aqui">Início</a><a href="sobre.html">Sobre a comunidade</a><a href="sobre.html#como-funciona">Como funciona</a><a href="sobre.html#contato">Contato</a><a class="acesso" href="index.html#entrar"><svg class="linha" width="17" height="17" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4M12 15v2"/></svg>Acesso de membro</a></nav>
+</header>
+<main>
+<section class="capa">
+<img src="assets/img/maos-semear.jpg" alt="Duas mãos se estendem uma para a outra">
+<div class="dentro">
+<div class="frase"><h1>Semear cuidado<br>na vida das pessoas.</h1><span class="traco"></span><p>Entre para conhecer as pessoas<br>que você pode abençoar.</p></div>
+<form class="cartao" id="entrar" autocomplete="off">
+<h2>Acesso de membro</h2>
+<label>Identificação de acesso<input id="quem" type="tel" placeholder="DDD e telefone" autocomplete="username"></label>
+<label class="senha">Senha<input type="password" id="senha" autocomplete="current-password"><button type="button" id="mostrar" aria-label="Mostrar a senha"><svg class="linha" width="23" height="23" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.500-6.500 10-6.500S22 12 22 12s-3.500 6.500-10 6.500S2 12 2 12z"/><circle cx="12" cy="12" r="3"/><path id="risco" d="M4 3l16 18"/></svg></button></label>
+<button class="botao">Entrar</button>
+<button type="button" class="link esqueci" id="esqueci">Primeiro acesso ou esqueci a senha</button>
+<div class="quem"><svg class="linha" width="38" height="27" viewBox="0 0 34 24" aria-hidden="true"><circle cx="17" cy="7" r="4"/><path d="M9 22c0-5 3-8 8-8s8 3 8 8z"/><circle cx="6.5" cy="10" r="3"/><circle cx="27.5" cy="10" r="3"/><path d="M8.500 16C4 15.500 1.500 18 1.500 22H6M25.500 16c4.500-.5 7 2 7 6H28"/></svg><p id="recado" role="status">O acesso é criado pela equipe interna, após a autorização do pastor.</p></div>
+</form>
+<form class="cartao" id="pedir" autocomplete="off" hidden>
+<h2>Crie a sua senha</h2>
+<label>DDD e telefone<input id="fone" type="tel" autocomplete="username"></label>
+<button class="botao">Receber código por e-mail</button>
+<button type="button" class="link esqueci" data-voltar>Voltar</button>
+<p class="estado" role="status">O código vai para o e-mail do seu cadastro.</p>
+</form>
+<form class="cartao" id="nova" autocomplete="off" hidden>
+<h2>Crie a sua senha</h2>
+<label id="campo-codigo">Código que chegou no e-mail<input id="codigo" inputmode="numeric" autocomplete="one-time-code"></label>
+<label>Nova senha<input type="password" id="nova1" autocomplete="new-password"></label>
+<label>Repita a senha<input type="password" id="nova2" autocomplete="new-password"></label>
+<button class="botao">Salvar e entrar</button>
+<button type="button" class="link esqueci" data-voltar>Voltar</button>
+<p class="estado" role="status"></p>
+</form>
+</div>
+</section>
+<section class="versiculo"><p>Mais bem-aventurado é dar do que receber.</p><cite>Atos 20:35</cite></section>
+<section class="largo">
+<div class="titulo"><h2>Quem precisa de ajuda</h2><p>Espaço fechado dos abençoadores, para conhecer as pessoas da nossa igreja que precisam de ajuda.</p></div>
+<div class="tres">
+<article class="pedido"><span class="bola"><svg class="linha" width="28" height="28" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 9h8M8 14h8"/></svg></span><div><h3>Pessoa para abençoar</h3><p>Entre para conhecer a história</p></div><button class="ver" type="button">Conhecer →</button></article>
+<article class="pedido"><span class="bola"><svg class="linha" width="28" height="28" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 9h8M8 14h8"/></svg></span><div><h3>Pessoa para abençoar</h3><p>Entre para conhecer a história</p></div><button class="ver" type="button">Conhecer →</button></article>
+<article class="pedido"><span class="bola"><svg class="linha" width="28" height="28" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 9h8M8 14h8"/></svg></span><div><h3>Pessoa para abençoar</h3><p>Entre para conhecer a história</p></div><button class="ver" type="button">Conhecer →</button></article>
+</div>
+</section>
+</main>
+<footer class="rodape">Nascidos para Semear</footer>
+<script src="assets/js/config.js"></script>
+<script src="assets/js/supabase.js"></script>
+<script src="assets/js/api.js"></script>
+<script src="assets/js/entrada.js"></script>
+</body>
+</html>
