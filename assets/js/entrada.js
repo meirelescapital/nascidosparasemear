@@ -1,4 +1,3 @@
-const recado=$('recado');
 function olho(b,campo,risco){b.onclick=()=>{const v=campo.type==='password';campo.type=v?'text':'password';risco.style.display=v?'none':'';b.setAttribute('aria-label',v?'Esconder a senha':'Mostrar a senha')}}
 olho($('mostrar'),$('senha'),$('risco'));
 const vaiEntrar=()=>{$('entrar').scrollIntoView({block:'center'});$('quem').focus({preventScroll:true})};

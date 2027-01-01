@@ -63,6 +63,7 @@ label input:not([type=checkbox]),label textarea{display:block;width:100%;margin-
 .versiculo cite::before,.versiculo cite::after{content:"";width:86px;height:2px;background:var(--ouro)}
 .largo{max-width:1320px;margin:0 auto;padding:0 clamp(1.1rem,3.2vw,3rem)}
 .texto{max-width:46rem;padding:2.6rem 0 0}
+.texto p+p{margin-top:.8rem}
 .texto:last-child{padding-bottom:3.4rem}
 .texto h1,.texto h2{font-size:2.1rem;font-weight:700}
 .texto ol{margin:0;padding-left:1.4rem}.texto li{margin-bottom:.5rem;padding-left:.3rem}
