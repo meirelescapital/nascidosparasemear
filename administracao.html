@@ -17,7 +17,7 @@
 <nav aria-label="Menu"><a class="aqui" href="#pedidos">Pessoas</a><a href="#acessos">Acessos</a><a href="membros.html">Ver o site</a><a href="index.html" data-sair>Sair</a></nav>
 </header>
 <main class="pagina">
-<div class="abre"><div><h1>Administração</h1><span class="traco"></span><p>Só você e o pastor entram aqui.</p></div><button class="botao" id="novo">Nova pessoa</button></div>
+<div class="abre"><div><h1>Administração</h1><span class="traco"></span><p>Só você e os pastores entram aqui.</p></div><button class="botao" id="novo">Nova pessoa</button></div>
 <section class="bloco" id="pedidos"><h2>Pessoas</h2><div id="lista"></div></section>
 <section class="bloco" id="acessos"><div class="com-botao"><h2>Quem pode entrar</h2><button class="botao" id="novo-acesso">Novo acesso</button></div><div id="lista-acessos"></div></section>
 </main>
@@ -27,7 +27,7 @@
 <p id="erro" role="alert"></p>
 <label>Nome fictício<span class="dica">Não use o nome verdadeiro, nem aqui nem na história.</span><input name="nome" required></label>
 <label>História<textarea name="texto" rows="5" required></textarea></label>
-<label>Anexos<span class="dica">Só você e o pastor veem.</span><input type="file" name="anexos" multiple accept="application/pdf,image/jpeg,image/png,image/webp"></label>
+<label>Anexos<span class="dica">Só você e os pastores veem.</span><input type="file" name="anexos" multiple accept="application/pdf,image/jpeg,image/png,image/webp"></label>
 <label class="marcar"><input type="checkbox" required><span>A pessoa leu e autorizou mostrar aos membros a história, com nome fictício.</span></label>
 <div class="acoes"><button class="botao" id="salvar">Mostrar aos membros</button><button type="button" class="botao claro" data-fechar>Cancelar</button></div>
 </form></dialog>
