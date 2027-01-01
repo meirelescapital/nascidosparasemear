@@ -40,14 +40,15 @@ function real(){
    await sem(db.rpc('senha_trocada'))},
   sair:()=>db.auth.signOut({scope:'local'}),
   async pedidos(admin){
-   const l=await sem(db.from('pedidos').select('id,nome,historia,situacao,visivel'+(admin?',anexos(nome_arquivo,caminho),ofertas(nome,whatsapp,criado_em)':'')).order('criado_em',{ascending:false}));
-   return l.map(p=>({id:p.id,nome:p.nome,texto:p.historia,situacao:p.situacao,visivel:p.visivel,
-    anexos:(p.anexos||[]).map(a=>({nome:a.nome_arquivo,caminho:a.caminho})),ofertas:(p.ofertas||[]).map(o=>({nome:o.nome,fone:o.whatsapp}))}))},
+   const {data:{session}}=await db.auth.getSession();if(!session)throw new Aviso('Entre de novo, por favor.');
+   const l=await sem(db.from('pedidos').select('id,nome,historia,situacao,visivel,vagas,inscritos,ofertas(id,nome,whatsapp,membro_id),anexos(nome_arquivo,caminho)').order('criado_em',{ascending:false}));
+   return l.map(p=>({id:p.id,nome:p.nome,texto:p.historia,situacao:p.situacao,visivel:p.visivel,vagas:p.vagas,inscritos:p.inscritos,jaAjudo:!admin&&(p.ofertas||[]).some(o=>o.membro_id===session.user.id),
+    anexos:(p.anexos||[]).map(a=>({nome:a.nome_arquivo,caminho:a.caminho})),ofertas:(p.ofertas||[]).map(o=>({id:o.id,nome:o.nome,fone:o.whatsapp}))}))},
   async ajudar(id,nome,fone){const {error}=await db.rpc('quero_ajudar',{p_pedido:id,p_nome:nome,p_whatsapp:fone});
-   if(error)throw error.code==='P0001'?new Aviso('Outra pessoa acabou de se oferecer para ajudar. Obrigado pela vontade!'):error},
+   if(error)throw error.code==='P0001'?new Aviso('Outra pessoa acabou de se oferecer para ajudar. Obrigado pela vontade!'):error.code==='P0002'?new Aviso('Você já está ajudando essa pessoa.'):error},
   async salvar(v){
-   const linha={nome:v.nome,historia:v.texto,autorizado_em:new Date().toISOString()};
-   // Só aparece para os membros depois que tudo foi guardado.
+   const linha={nome:v.nome,historia:v.texto,vagas:v.vagas,autorizado_em:new Date().toISOString()};
+   // Só aparece para os abençoadores depois que tudo foi guardado.
    const id=v.id||(await sem(db.from('pedidos').insert({...linha,visivel:false}).select('id').single())).id;
    if(v.id)await sem(db.from('pedidos').update(linha).eq('id',id));
    for(const a of v.anexos){const caminho=id+'/'+crypto.randomUUID();
@@ -55,6 +56,8 @@ function real(){
     await sem(db.from('anexos').insert({pedido_id:id,nome_arquivo:a.name.slice(-255),caminho}))}
    if(!v.id)await sem(db.from('pedidos').update({visivel:true}).eq('id',id))},
   mudar:(id,v)=>sem(db.from('pedidos').update(v).eq('id',id)),
+  async excluir(p){const c=p.anexos.map(a=>a.caminho);if(c.length)await sem(db.storage.from('anexos').remove(c));await sem(db.from('pedidos').delete().eq('id',p.id))},
+  tirarOferta:id=>sem(db.from('ofertas').delete().eq('id',id)),
   async linkAnexo(a){return (await sem(db.storage.from('anexos').createSignedUrl(a.caminho,60))).signedUrl},
   async acessos(){return sem(db.from('perfis').select('id,nome,celular,papel,ativo').order('nome'))},
   criarAcesso:v=>funcao({acao:'criar',...v}),
@@ -67,8 +70,8 @@ function real(){
 function previa(){
  let d;try{d=JSON.parse(sessionStorage.getItem('semear2'))}catch(e){}
  d=d||{pedidos:[
-  {id:'1',nome:'Nome fictício',texto:'Aqui entra a história, contada do jeito da própria pessoa: o que aconteceu, como ela está hoje e que tipo de ajuda faria diferença.',situacao:'precisa',visivel:true,anexos:[],ofertas:[]},
-  {id:'2',nome:'Outro nome fictício',texto:'Quando alguém se oferece para ajudar, o botão muda. Assim, os outros sabem que essa pessoa já está sendo cuidada.',situacao:'ajudando',visivel:true,anexos:[],ofertas:[{nome:'Nome de quem se ofereceu',fone:'WhatsApp dele'}]}],
+  {id:'1',nome:'Nome fictício',texto:'Aqui entra a história, contada do jeito da própria pessoa: o que aconteceu, como ela está hoje e que tipo de ajuda faria diferença.',situacao:'precisa',visivel:true,vagas:4,inscritos:1,anexos:[],ofertas:[]},
+  {id:'2',nome:'Outro nome fictício',texto:'Quando alguém se oferece para ajudar, o botão muda. Assim, os outros sabem que essa pessoa já está sendo cuidada.',situacao:'ajudando',visivel:true,vagas:1,inscritos:1,anexos:[],ofertas:[{nome:'Nome de quem se ofereceu',fone:'WhatsApp dele'}]}],
   acessos:[{id:'4',nome:'Você',celular:'11900000000',papel:'dono',ativo:true},{id:'5',nome:'Pastor',celular:'11900000001',papel:'admin',ativo:true},{id:'6',nome:'Nome do abençoador',celular:'11900000002',papel:'abencoador',ativo:true}]};
  const g=()=>{try{sessionStorage.setItem('semear2',JSON.stringify(d))}catch(e){}};
  const acha=id=>d.pedidos.find(p=>p.id===id),novo=()=>String(Date.now());
@@ -76,15 +79,17 @@ function previa(){
   eu:async()=>({id:'4',papel:'dono',ativo:true}),entrar:async()=>({papel:'abencoador'}),pedirCodigo:async()=>{},confirmarCodigo:async()=>({papel:'abencoador'}),trocarSenha:async()=>{},sair:async()=>{},
   pedidos:async admin=>d.pedidos.filter(p=>admin||p.visivel),
   ajudar:async(id,nome,fone)=>{const p=acha(id);p.ofertas.push({nome,fone});p.situacao='ajudando';g()},
-  salvar:async v=>{const l={nome:v.nome,texto:v.texto},an=v.anexos.map(a=>({nome:a.name}));
-   if(v.id){const p=acha(v.id);Object.assign(p,l);p.anexos.push(...an)}else d.pedidos.unshift({id:novo(),...l,situacao:'precisa',visivel:true,anexos:an,ofertas:[]});g()},
+  salvar:async v=>{const l={nome:v.nome,texto:v.texto,vagas:v.vagas},an=v.anexos.map(a=>({nome:a.name}));
+   if(v.id){const p=acha(v.id);Object.assign(p,l);p.anexos.push(...an)}else d.pedidos.unshift({id:novo(),...l,situacao:'precisa',visivel:true,inscritos:0,anexos:an,ofertas:[]});g()},
   mudar:async(id,v)=>{Object.assign(acha(id),v);g()},
+  excluir:async p=>{d.pedidos=d.pedidos.filter(x=>x.id!==p.id);g()},tirarOferta:async()=>{},
   linkAnexo:async()=>{throw new Aviso('Na prévia, o anexo não é guardado.')},
   acessos:async()=>d.acessos,
   criarAcesso:async v=>{d.acessos.push({id:novo(),...v,celular:soNumeros(v.celular),ativo:true});g()},
   trocarEmail:async()=>{},ligar:async(id,ativo)=>{d.acessos.find(a=>a.id===id).ativo=ativo;g()}
  };
 }
+function abreAnexo(b,a){const j=PREVIA?null:window.open('','_blank');if(j)j.opener=null;tenta(b,async()=>{try{const u=await api.linkAnexo(a);j?j.location.href=u:location.href=u}catch(e){if(j)j.close();throw e}})}
 // Páginas de dentro: confere quem entrou antes de mostrar qualquer coisa.
 async function porta(soAdmin){
  document.querySelectorAll('[data-sair]').forEach(a=>a.onclick=async e=>{e.preventDefault();try{await api.sair()}catch(x){}location.href='index.html'});

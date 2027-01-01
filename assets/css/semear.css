@@ -89,6 +89,8 @@ label input:not([type=checkbox]),label textarea{display:block;width:100%;margin-
 .mensagem h2{font-size:1.6rem;margin-bottom:.5rem}
 .mensagem p{text-wrap:pretty}
 .pessoa{padding:2rem 0;border-top:1px solid var(--linha)}
+.pessoa .divisao{margin:-.6rem 0 1.2rem;color:var(--verde);font-weight:600}
+.pessoa .anexo{margin-bottom:1.2rem;overflow-wrap:anywhere}
 .pessoa h2{font-size:1.9rem}
 .pessoa .historia{margin:.7rem 0 1.4rem;max-width:44rem;white-space:pre-line;overflow-wrap:anywhere}
 .rodape{background:var(--verde);color:var(--creme);text-align:center;padding:1.6rem 1rem}

@@ -27,9 +27,10 @@
 <p id="erro" role="alert"></p>
 <label>Nome fictício<span class="dica">Não use o nome verdadeiro, nem aqui nem na história.</span><input name="nome" required></label>
 <label>História<textarea name="texto" rows="5" required></textarea></label>
-<label>Anexos<span class="dica">Só você e os pastores veem.</span><input type="file" name="anexos" multiple accept="application/pdf,image/jpeg,image/png,image/webp"></label>
-<label class="marcar"><input type="checkbox" required><span>A pessoa leu e autorizou mostrar aos membros a história, com nome fictício.</span></label>
-<div class="acoes"><button class="botao" id="salvar">Mostrar aos membros</button><button type="button" class="botao claro" data-fechar>Cancelar</button></div>
+<label>Quantos abençoadores podem dividir?<span class="dica">Se for só um, deixe 1.</span><input name="vagas" type="number" min="1" max="50" value="1" required></label>
+<label>Conta ou documento<span class="dica">O abençoador só vê depois de clicar em Quero ajudar.</span><input type="file" name="anexos" multiple accept="application/pdf,image/jpeg,image/png,image/webp"></label>
+<label class="marcar"><input type="checkbox" required><span>A pessoa leu e autorizou mostrar aos abençoadores a história, com nome fictício.</span></label>
+<div class="acoes"><button class="botao" id="salvar">Mostrar aos abençoadores</button><button type="button" class="botao claro" data-fechar>Cancelar</button></div>
 </form></dialog>
 <dialog id="d-acesso"><form id="form-acesso" autocomplete="off">
 <h2>Novo acesso</h2><p>A pessoa entra com o DDD e o telefone. O e-mail serve para receber o código e criar a senha.</p>
@@ -44,6 +45,7 @@
 <label>E-mail novo<input name="email" type="email" required maxlength="254"></label>
 <div class="acoes"><button class="botao" id="salvar-email">Salvar</button><button type="button" class="botao claro" data-fechar>Cancelar</button></div>
 </form></dialog>
+<dialog id="d-excluir"><h2>Excluir?</h2><p id="ex-texto"></p><div class="acoes"><button class="botao" id="ex-sim">Excluir</button><button type="button" class="botao claro" data-fechar>Cancelar</button></div></dialog>
 <dialog id="d-aviso"><h2 id="av-titulo"></h2><p id="av-texto"></p><button class="botao" data-fechar>Fechar</button></dialog>
 <script src="assets/js/config.js"></script>
 <script src="assets/js/supabase.js"></script>
