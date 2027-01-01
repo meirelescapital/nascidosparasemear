@@ -48,7 +48,7 @@ function real(){
    if(error)throw error.code==='P0001'?new Aviso('Outra pessoa acabou de se oferecer para ajudar. Obrigado pela vontade!'):error.code==='P0002'?new Aviso('Você já está ajudando essa pessoa.'):error},
   async salvar(v){
    const linha={nome:v.nome,historia:v.texto,vagas:v.vagas,autorizado_em:new Date().toISOString()};
-   // Só aparece para os abençoadores depois que tudo foi guardado.
+   // Só aparece para os semeadores depois que tudo foi guardado.
    const id=v.id||(await sem(db.from('pedidos').insert({...linha,visivel:false}).select('id').single())).id;
    if(v.id)await sem(db.from('pedidos').update(linha).eq('id',id));
    for(const a of v.anexos){const caminho=id+'/'+crypto.randomUUID();
@@ -72,7 +72,7 @@ function previa(){
  d=d||{pedidos:[
   {id:'1',nome:'Nome fictício',texto:'Aqui entra a história, contada do jeito da própria pessoa: o que aconteceu, como ela está hoje e que tipo de ajuda faria diferença.',situacao:'precisa',visivel:true,vagas:4,inscritos:1,anexos:[],ofertas:[]},
   {id:'2',nome:'Outro nome fictício',texto:'Quando alguém se oferece para ajudar, o botão muda. Assim, os outros sabem que essa pessoa já está sendo cuidada.',situacao:'ajudando',visivel:true,vagas:1,inscritos:1,anexos:[],ofertas:[{nome:'Nome de quem se ofereceu',fone:'WhatsApp dele'}]}],
-  acessos:[{id:'4',nome:'Você',celular:'11900000000',papel:'dono',ativo:true},{id:'5',nome:'Pastor',celular:'11900000001',papel:'admin',ativo:true},{id:'6',nome:'Nome do abençoador',celular:'11900000002',papel:'abencoador',ativo:true}]};
+  acessos:[{id:'4',nome:'Você',celular:'11900000000',papel:'dono',ativo:true},{id:'5',nome:'Pastor',celular:'11900000001',papel:'admin',ativo:true},{id:'6',nome:'Nome do semeador',celular:'11900000002',papel:'abencoador',ativo:true}]};
  const g=()=>{try{sessionStorage.setItem('semear2',JSON.stringify(d))}catch(e){}};
  const acha=id=>d.pedidos.find(p=>p.id===id),novo=()=>String(Date.now());
  return {

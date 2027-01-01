@@ -6,19 +6,19 @@ async function desenha(){
  const [pedidos,acessos]=await Promise.all([api.pedidos(true),api.acessos()]);
  $('lista').replaceChildren(...pedidos.map(p=>{
   const l=cria('article','ficha'),d=cria('div','ficha-texto'),c=cria('div','ficha-acoes');
-  d.append(cria('h3','',p.nome),cria('p','',p.visivel?'Os abençoadores estão vendo':'Escondido dos abençoadores'));
-  if(p.vagas>1)d.append(cria('p','',p.inscritos+' de '+p.vagas+' abençoadores'));
+  d.append(cria('h3','',p.nome),cria('p','',p.visivel?'Os semeadores estão vendo':'Escondido dos semeadores'));
+  if(p.vagas>1)d.append(cria('p','',p.inscritos+' de '+p.vagas+' semeadores'));
   p.ofertas.forEach(o=>{const q=cria('p','oferta','Quer ajudar: '+o.nome+', '+o.fone+' '),b=cria('button','link','Tirar');b.onclick=()=>excluir('Tirar '+o.nome+' desta ajuda? O lugar volta a ficar livre.',()=>api.tirarOferta(o.id));q.append(b);d.append(q)});
   if(p.anexos.length){const q=cria('p','','Anexos: ');p.anexos.forEach((a,n)=>{const b=cria('button','link',a.nome);b.onclick=()=>abreAnexo(b,a);if(n)q.append(', ');q.append(b)});d.append(q)}
   const s=cria('select');s.setAttribute('aria-label','Situação de '+p.nome);
   for(const k in SITUACOES){const o=cria('option','',SITUACOES[k]);o.value=k;s.append(o)}
-  s.value=p.situacao;s.onchange=async()=>{if(!await tenta(s,()=>{if(s.value==='precisa'&&p.inscritos>=p.vagas)throw new Aviso('Já está completo. Para abrir mais lugares, clique em Editar e aumente o número de abençoadores.');return api.mudar(p.id,{situacao:s.value})}))s.value=p.situacao;else p.situacao=s.value};
+  s.value=p.situacao;s.onchange=async()=>{if(!await tenta(s,()=>{if(s.value==='precisa'&&p.inscritos>=p.vagas)throw new Aviso('Já está completo. Para abrir mais lugares, clique em Editar e aumente o número de semeadores.');return api.mudar(p.id,{situacao:s.value})}))s.value=p.situacao;else p.situacao=s.value};
   c.append(s,claro('Editar',()=>abre(p)),claro(p.visivel?'Esconder':'Mostrar',b=>tenta(b,async()=>{await api.mudar(p.id,{visivel:!p.visivel});await desenha()})),claro('Excluir',()=>excluir('Excluir '+p.nome+' de vez? A história, os anexos e os contatos de quem quis ajudar são apagados e não voltam.',()=>api.excluir(p))));
   l.append(d,c);return l}));
  if(!pedidos.length)$('lista').append(cria('p','vazio','Ninguém cadastrado ainda. Clique em "Nova pessoa" para começar.'));
  $('lista-acessos').replaceChildren(...acessos.map(a=>{
   const l=cria('article','ficha'),d=cria('div','ficha-texto'),c=cria('div','ficha-acoes');
-  d.append(cria('h3','',a.nome),cria('p','',a.celular+(a.papel==='abencoador'?', abençoador':', administrador')+(a.ativo?'':', desligado')));
+  d.append(cria('h3','',a.nome),cria('p','',a.celular+(a.papel==='abencoador'?', semeador':', administrador')+(a.ativo?'':', desligado')));
   if(a.id!==eu.id&&(a.papel==='abencoador'||eu.papel==='dono'))c.append(claro('Trocar e-mail',()=>{fe.reset();trocando=a;$('em-nome').textContent=a.nome;$('d-email').showModal()}),
    claro(a.ativo?'Desligar':'Ligar',b=>tenta(b,async()=>{await api.ligar(a.id,!a.ativo);await desenha()})));
   l.append(d,c);return l}));
@@ -28,7 +28,7 @@ function abre(p){
  editando=p;fn.reset();$('erro').textContent='';
  $('pd-titulo').textContent=p?'Editar pessoa':'Nova pessoa';
  fn.nome.value=p?p.nome:'';fn.texto.value=p?p.texto:'';fn.vagas.value=p?p.vagas:1;
- $('salvar').textContent=p?'Salvar':'Mostrar aos abençoadores';$('d-pedido').showModal();
+ $('salvar').textContent=p?'Salvar':'Mostrar aos semeadores';$('d-pedido').showModal();
 }
 $('novo').onclick=()=>abre(null);
 fn.onsubmit=e=>{

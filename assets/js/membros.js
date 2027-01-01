@@ -7,7 +7,7 @@ async function desenha(){
   const b=cria('button','botao',p.jaAjudo&&p.situacao!=='atendido'?'Você já está ajudando':ROTULO[p.situacao]);
   b.disabled=p.jaAjudo||p.situacao!=='precisa';b.onclick=()=>ajudar(p);
   d.append(cria('h2','',p.nome),cria('p','historia',p.texto));
-  if(p.vagas>1)d.append(cria('p','divisao','Ajuda dividida entre '+p.vagas+' abençoadores. '+(p.inscritos===0?'Ninguém entrou ainda.':p.inscritos===1?'1 já entrou.':p.inscritos+' já entraram.')));
+  if(p.vagas>1)d.append(cria('p','divisao','Ajuda dividida entre '+p.vagas+' semeadores. '+(p.inscritos===0?'Ninguém entrou ainda.':p.inscritos===1?'1 já entrou.':p.inscritos+' já entraram.')));
   if(p.jaAjudo&&p.anexos.length){const q=cria('p','anexo','Conta ou documento: ');p.anexos.forEach((x,n)=>{const l=cria('button','link',x.nome);l.onclick=()=>abreAnexo(l,x);if(n)q.append(', ');q.append(l)});d.append(q)}
   d.append(b);a.append(d);return a}));
  if(!$('pessoas').children.length)$('pessoas').append(cria('p','vazio','Ninguém por aqui agora. Quando houver, aparece aqui.'));
