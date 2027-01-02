@@ -30,7 +30,7 @@ function real(){
   async entrar(quem,senha){
    await sessao(await funcao({acao:'entrar',celular:quem,senha}));
    const eu=await this.eu();
-   if(!eu||!eu.ativo){await this.sair();throw new Aviso('Este acesso está desligado. Fale com a equipe.')}
+   if(!eu||!eu.ativo||eu.papel==='abencoador'){await this.sair();throw new Aviso('Este acesso está desligado. Fale com a equipe.')}
    return eu},
   pedirCodigo:quem=>funcao({acao:'codigo',celular:quem}),
   async confirmarCodigo(quem,codigo){await sessao(await funcao({acao:'confirmar',celular:quem,codigo}));return this.eu()},
@@ -41,14 +41,14 @@ function real(){
   sair:()=>db.auth.signOut({scope:'local'}),
   async pedidos(admin){
    const {data:{session}}=await db.auth.getSession();if(!session)throw new Aviso('Entre de novo, por favor.');
-   const l=await sem(db.from('pedidos').select('id,nome,historia,situacao,visivel,vagas,inscritos,ofertas(id,nome,whatsapp,membro_id),anexos(nome_arquivo,caminho)').order('criado_em',{ascending:false}));
+   const l=await sem(db.from('pedidos').select('id,nome,historia,situacao,visivel,vagas,inscritos,ofertas(id,nome,whatsapp,email,membro_id),anexos(nome_arquivo,caminho)').order('criado_em',{ascending:false}));
    return l.map(p=>({id:p.id,nome:p.nome,texto:p.historia,situacao:p.situacao,visivel:p.visivel,vagas:p.vagas,inscritos:p.inscritos,jaAjudo:!admin&&(p.ofertas||[]).some(o=>o.membro_id===session.user.id),
-    anexos:(p.anexos||[]).map(a=>({nome:a.nome_arquivo,caminho:a.caminho})),ofertas:(p.ofertas||[]).map(o=>({id:o.id,nome:o.nome,fone:o.whatsapp}))}))},
+    anexos:(p.anexos||[]).map(a=>({nome:a.nome_arquivo,caminho:a.caminho})),ofertas:(p.ofertas||[]).map(o=>({id:o.id,nome:o.nome,fone:o.whatsapp,email:o.email}))}))},
   async ajudar(id,nome,fone){const {error}=await db.rpc('quero_ajudar',{p_pedido:id,p_nome:nome,p_whatsapp:fone});
    if(error)throw error.code==='P0001'?new Aviso('Outra pessoa acabou de se oferecer para ajudar. Obrigado pela vontade!'):error.code==='P0002'?new Aviso('Você já está ajudando essa pessoa.'):error},
   async salvar(v){
    const linha={nome:v.nome,historia:v.texto,vagas:v.vagas,autorizado_em:new Date().toISOString()};
-   // Só aparece para os semeadores depois que tudo foi guardado.
+   // Só aparece no site depois que tudo foi guardado.
    const id=v.id||(await sem(db.from('pedidos').insert({...linha,visivel:false}).select('id').single())).id;
    if(v.id)await sem(db.from('pedidos').update(linha).eq('id',id));
    for(const a of v.anexos){const caminho=id+'/'+crypto.randomUUID();
@@ -76,7 +76,7 @@ function previa(){
  const g=()=>{try{sessionStorage.setItem('semear2',JSON.stringify(d))}catch(e){}};
  const acha=id=>d.pedidos.find(p=>p.id===id),novo=()=>String(Date.now());
  return {
-  eu:async()=>({id:'4',papel:'dono',ativo:true}),entrar:async()=>({papel:'abencoador'}),pedirCodigo:async()=>{},confirmarCodigo:async()=>({papel:'abencoador'}),trocarSenha:async()=>{},sair:async()=>{},
+  eu:async()=>({id:'4',papel:'dono',ativo:true}),entrar:async()=>({papel:'dono'}),pedirCodigo:async()=>{},confirmarCodigo:async()=>({papel:'dono'}),trocarSenha:async()=>{},sair:async()=>{},
   pedidos:async admin=>d.pedidos.filter(p=>admin||p.visivel),
   ajudar:async(id,nome,fone)=>{const p=acha(id);p.ofertas.push({nome,fone});p.situacao='ajudando';g()},
   salvar:async v=>{const l={nome:v.nome,texto:v.texto,vagas:v.vagas},an=v.anexos.map(a=>({nome:a.name}));
@@ -94,9 +94,9 @@ function abreAnexo(b,a){const j=PREVIA?null:window.open('','_blank');if(j)j.open
 async function porta(soAdmin){
  document.querySelectorAll('[data-sair]').forEach(a=>a.onclick=async e=>{e.preventDefault();try{await api.sair()}catch(x){}location.href='index.html'});
  let eu;try{eu=await api.eu()}catch(e){aviso('Não deu certo','Confira a internet e abra a página de novo.');return null}
- if(!eu||!eu.ativo||eu.trocar_senha){location.replace('index.html');return null}
+ if(!eu||!eu.ativo||eu.trocar_senha){location.replace('entrar.html');return null}
  const adm=eu.papel!=='abencoador';
- if(soAdmin&&!adm){location.replace('membros.html');return null}
+ if(soAdmin&&!adm){location.replace('index.html');return null}
  document.querySelectorAll('[data-admin]').forEach(e=>e.hidden=!adm);
  return eu;
 }

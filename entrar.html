@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Nascidos para Semear</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,600;0,8..60,700;1,8..60,500;1,8..60,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/semear.css?2">
+</head>
+<body class="inicio">
+<header class="topo">
+<a class="marca" href="index.html"><svg viewBox="0 0 34 34" aria-hidden="true"><g fill="#d9b25c"><path d="M16 30C16 20 10 14 1 13c1 9 6 14 14 14z"/><path d="M18 30C17 17 22 7 33 4c1 13-4 20-14 22z"/></g></svg><span class="risco"></span>Nascidos para Semear</a>
+<nav aria-label="Menu"><a href="index.html" >Início</a><a href="sobre.html">Sobre a comunidade</a><a href="sobre.html#cuidado">Nosso cuidado</a><a href="sobre.html#contato">Contato</a></nav>
+</header>
+<main>
+<section class="capa">
+<img src="assets/img/maos-semear.jpg" alt="Duas mãos se estendem uma para a outra">
+<div class="dentro">
+<div class="frase"><h1>Semear cuidado<br>na vida das pessoas.</h1><span class="traco"></span><p>Um gesto que pode ajudar a mudar<br>a história de alguém.</p></div>
+<form class="cartao" id="entrar" autocomplete="off">
+<h2>Administração</h2>
+<label>Identificação de acesso<input id="quem" type="tel" placeholder="DDD e telefone" autocomplete="username"></label>
+<label class="senha">Senha<input type="password" id="senha" autocomplete="current-password"><button type="button" id="mostrar" aria-label="Mostrar a senha"><svg class="linha" width="23" height="23" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.500-6.500 10-6.500S22 12 22 12s-3.500 6.500-10 6.500S2 12 2 12z"/><circle cx="12" cy="12" r="3"/><path id="risco" d="M4 3l16 18"/></svg></button></label>
+<button class="botao">Entrar</button>
+<button type="button" class="link esqueci" id="esqueci">Primeiro acesso ou esqueci a senha</button>
+<p class="estado" role="status"></p>
+</form>
+<form class="cartao" id="pedir" autocomplete="off" hidden>
+<h2>Crie a sua senha</h2>
+<label>DDD e telefone<input id="fone" type="tel" autocomplete="username"></label>
+<button class="botao">Receber código por e-mail</button>
+<button type="button" class="link esqueci" data-voltar>Voltar</button>
+<p class="estado" role="status">O código vai para o e-mail do seu cadastro.</p>
+</form>
+<form class="cartao" id="nova" autocomplete="off" hidden>
+<h2>Crie a sua senha</h2>
+<label id="campo-codigo">Código que chegou no e-mail<input id="codigo" inputmode="numeric" autocomplete="one-time-code"></label>
+<label>Nova senha<input type="password" id="nova1" autocomplete="new-password"></label>
+<label>Repita a senha<input type="password" id="nova2" autocomplete="new-password"></label>
+<button class="botao">Salvar e entrar</button>
+<button type="button" class="link esqueci" data-voltar>Voltar</button>
+<p class="estado" role="status"></p>
+</form>
+</div>
+</section>
+</main>
+<footer class="rodape">nascidosparasemear.com.br</footer>
+<script src="assets/js/config.js?2"></script>
+<script src="assets/js/supabase.js"></script>
+<script src="assets/js/api.js?2"></script>
+<script src="assets/js/entrada.js?2"></script>
+</body>
+</html>

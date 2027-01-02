@@ -1,9 +1,9 @@
 function olho(b,campo,risco){b.onclick=()=>{const v=campo.type==='password';campo.type=v?'text':'password';risco.style.display=v?'none':'';b.setAttribute('aria-label',v?'Esconder a senha':'Mostrar a senha')}}
 olho($('mostrar'),$('senha'),$('risco'));
 const vaiEntrar=()=>{$('entrar').scrollIntoView({block:'center'});$('quem').focus({preventScroll:true})};
-const destino=eu=>location.href=eu.papel==='abencoador'?'membros.html':'administracao.html';
+const destino=eu=>location.href='administracao.html';
 let dentro=null;
-document.querySelector('.acesso').onclick=e=>{e.preventDefault();dentro?destino(dentro):vaiEntrar()};
+const acesso=document.querySelector('.acesso');if(acesso)acesso.onclick=e=>{e.preventDefault();dentro?destino(dentro):vaiEntrar()};
 let confirmado=null;
 const mostra=id=>['entrar','pedir','nova'].forEach(f=>$(f).hidden=f!==id);
 const diz=(id,texto)=>$(id).querySelector('[role=status]').textContent=texto;
@@ -30,4 +30,4 @@ $('nova').onsubmit=e=>{e.preventDefault();envia(e.target,async()=>{
   if(!confirmado)throw new Aviso('Este acesso está desligado. Fale com a equipe.');
   $('campo-codigo').hidden=true}
  await api.trocarSenha($('nova1').value);destino(confirmado)})};
-if(!PREVIA)api.eu().then(eu=>{if(eu&&eu.ativo)eu.trocar_senha?pedirNovaSenha(eu):dentro=eu}).catch(()=>{});
+if(!PREVIA)api.eu().then(eu=>{if(eu&&eu.ativo)eu.trocar_senha?pedirNovaSenha(eu):destino(eu)}).catch(()=>{});

@@ -8,51 +8,42 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,600;0,8..60,700;1,8..60,500;1,8..60,600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/semear.css">
+<link rel="stylesheet" href="assets/css/semear.css?2">
 </head>
 <body class="inicio">
 <header class="topo">
 <a class="marca" href="index.html"><svg viewBox="0 0 34 34" aria-hidden="true"><g fill="#d9b25c"><path d="M16 30C16 20 10 14 1 13c1 9 6 14 14 14z"/><path d="M18 30C17 17 22 7 33 4c1 13-4 20-14 22z"/></g></svg><span class="risco"></span>Nascidos para Semear</a>
-<nav aria-label="Menu"><a href="index.html" class="aqui">Início</a><a href="sobre.html">Sobre a comunidade</a><a href="sobre.html#como-funciona">Como funciona</a><a href="sobre.html#contato">Contato</a><a class="acesso" href="index.html#entrar"><svg class="linha" width="17" height="17" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4M12 15v2"/></svg>Acesso do semeador</a></nav>
+<nav aria-label="Menu"><a href="index.html" class="aqui">Início</a><a href="sobre.html">Sobre a comunidade</a><a href="sobre.html#cuidado">Nosso cuidado</a><a href="sobre.html#contato">Contato</a></nav>
 </header>
 <main>
-<section class="capa">
-<img src="assets/img/maos-semear.jpg" alt="Duas mãos se estendem uma para a outra">
+<section class="capa aberta">
+<img src="assets/img/maos-abertura.jpg" alt="Duas mãos se estendem uma para a outra">
 <div class="dentro">
-<div class="frase"><h1>Semear cuidado<br>na vida das pessoas.</h1><span class="traco"></span><p>Um gesto que pode ajudar a mudar<br>a história de alguém.</p></div>
-<form class="cartao" id="entrar" autocomplete="off">
-<h2>Acesso do semeador</h2>
-<label>Identificação de acesso<input id="quem" type="tel" placeholder="DDD e telefone" autocomplete="username"></label>
-<label class="senha">Senha<input type="password" id="senha" autocomplete="current-password"><button type="button" id="mostrar" aria-label="Mostrar a senha"><svg class="linha" width="23" height="23" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.500-6.500 10-6.500S22 12 22 12s-3.500 6.500-10 6.500S2 12 2 12z"/><circle cx="12" cy="12" r="3"/><path id="risco" d="M4 3l16 18"/></svg></button></label>
-<button class="botao">Entrar</button>
-<button type="button" class="link esqueci" id="esqueci">Primeiro acesso ou esqueci a senha</button>
-<p class="estado" role="status"></p>
-</form>
-<form class="cartao" id="pedir" autocomplete="off" hidden>
-<h2>Crie a sua senha</h2>
-<label>DDD e telefone<input id="fone" type="tel" autocomplete="username"></label>
-<button class="botao">Receber código por e-mail</button>
-<button type="button" class="link esqueci" data-voltar>Voltar</button>
-<p class="estado" role="status">O código vai para o e-mail do seu cadastro.</p>
-</form>
-<form class="cartao" id="nova" autocomplete="off" hidden>
-<h2>Crie a sua senha</h2>
-<label id="campo-codigo">Código que chegou no e-mail<input id="codigo" inputmode="numeric" autocomplete="one-time-code"></label>
-<label>Nova senha<input type="password" id="nova1" autocomplete="new-password"></label>
-<label>Repita a senha<input type="password" id="nova2" autocomplete="new-password"></label>
-<button class="botao">Salvar e entrar</button>
-<button type="button" class="link esqueci" data-voltar>Voltar</button>
-<p class="estado" role="status"></p>
-</form>
+<div class="frase"><h1>Semear cuidado<br>na vida das pessoas.</h1><span class="traco"></span><p>Um gesto que pode ajudar a mudar<br>a história de alguém.</p><a class="botao ouro" id="ver" hidden href="#historias">Conheça as histórias</a></div>
 </div>
 </section>
 <section class="versiculo"><p>Mais bem-aventurado é dar do que receber.</p><cite>Atos 20:35</cite></section>
+<section class="historias" id="historias" hidden>
+<h2>Conheça as histórias</h2><span class="traco"></span>
+<p class="chamada">Ajude essas pessoas a edificar as suas vidas.</p>
+<p class="nomes">Os nomes são fictícios, para não expor quem precisa de ajuda. Se quiser conhecer melhor a pessoa ou ajudar de outras formas, <a href="sobre.html#contato">fale com a administração</a>.</p>
+<div class="lista" id="lista"></div>
+</section>
 <section class="abraco"><p>Ninguém precisa passar por um momento difícil sozinho.<br>Aqui, cada um ajuda com o que pode, e a pessoa segue acompanhada.</p></section>
 </main>
-<footer class="rodape">nascidosparasemear.com.br</footer>
-<script src="assets/js/config.js"></script>
-<script src="assets/js/supabase.js"></script>
-<script src="assets/js/api.js"></script>
-<script src="assets/js/entrada.js"></script>
+<footer class="rodape">nascidosparasemear.com.br<a class="adm" href="entrar.html">Administração</a></footer>
+<dialog id="d-ajudar"><form id="form-ajudar" autocomplete="off">
+<h2>Quer ajudar?</h2><p id="aj-texto"></p>
+<label>Nome completo<input name="nome" autocomplete="name" required></label>
+<label>E-mail<input name="email" type="email" autocomplete="email" required></label>
+<label>WhatsApp<input name="fone" type="tel" placeholder="DDD e telefone" required></label>
+<p class="nomes">Seus dados ficam só com a administração.</p>
+<input class="mel" name="site" tabindex="-1" autocomplete="off" aria-hidden="true">
+<p class="erro" id="aj-erro" role="alert"></p>
+<div class="acoes"><button class="botao">Quero ajudar</button><button type="button" class="botao claro" data-sai>Agora não</button></div>
+</form></dialog>
+<dialog id="d-obrigado"><h2>Obrigado por semear</h2><p>A administração vai entrar em contato com você.</p><button class="botao" data-sai>Fechar</button></dialog>
+<script src="assets/js/config.js?2"></script>
+<script src="assets/js/abertura.js?2"></script>
 </body>
 </html>
